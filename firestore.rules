@@ -1,0 +1,14 @@
+rules_version = '2';
+// App investimenti FIRE: un solo account può leggere e scrivere. Nessun altro accesso.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function proprietario() {
+      return request.auth != null
+        && request.auth.token.email == "franz.delfa@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+    match /{document=**} {
+      allow read, write: if proprietario();
+    }
+  }
+}
